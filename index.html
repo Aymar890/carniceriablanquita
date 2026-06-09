@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnicería Blanquita - Cortes Premium y Calidad Garantizada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variables de Paleta de Colores: Rojo, Verde, Gris y Negro */
+        :root {
+            --color-rojo: #C62828;      /* Rojo carne / premium */
+            --color-rojo-oscuro: #8E1C1C;
+            --color-verde: #2E7D32;     /* Verde frescura / selecto */
+            --color-verde-hover: #1B5E20;
+            --color-gris-claro: #F5F5F5; /* Fondo limpio */
+            --color-gris-medio: #9E9E9E;
+            --color-gris-oscuro: #424242;
+            --color-negro: #1A1A1A;     /* Elegancia y formalidad */
+            --color-blanco: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-gris-claro);
+            color: var(--color-negro);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- PANTALLA DE BIENVENIDA / HERO --- */
+        .welcome-screen {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--color-negro) 40%, #2c2c2c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+            color: var(--color-blanco);
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1603048588665-791ca8aea617?q=80&w=1920') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        /* Contenedor del Logo que da vueltas continuamente */
+        .logo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%;
+            border: 4px solid var(--color-rojo);
+            box-shadow: 0 0 25px rgba(198, 40, 40, 0.5);
+            background-color: rgba(26, 26, 26, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            animation: girarLogo 12s linear infinite;
+        }
+
+        /* Ajuste para que la imagen se vea perfecta y redonda */
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cambia a 'contain' si tu logo se recorta de las orillas */
+            border-radius: 50%;
+        }
+
+        @keyframes girarLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-screen h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: var(--color-blanco);
+        }
+
+        .welcome-screen h1 span {
+            color: var(--color-rojo);
+        }
+
+        .welcome-screen p {
+            font-size: 1.2rem;
+            color: var(--color-gris-medio);
+            margin-bottom: 35px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-enter {
+            background-color: var(--color-rojo);
+            color: var(--color-blanco);
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 15px rgba(198, 40, 40, 0.4);
+        }
+
+        .btn-enter:hover {
+            background-color: transparent;
+            border-color: var(--color-rojo);
+            color: var(--color-rojo);
+            box-shadow: 0 4px 20px rgba(198, 40, 40, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        navbar {
+            background-color: var(--color-negro);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--color-rojo);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-blanco);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--color-rojo);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--color-blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-verde);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--color-negro);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 span {
+            color: var(--color-rojo);
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-verde);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- SECCIÓN: CATÁLOGO --- */
+        #catalogo {
+            background-color: var(--color-blanco);
+        }
+
+        .catalog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-box {
+            background-color: var(--color-gris-claro);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--color-rojo);
+        }
+
+        .category-box.cerdo {
+            border-top-color: var(--color-verde);
+        }
+
+        .category-box.pollo {
+            border-top-color: #FFA000;
+        }
+
+        .category-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-box ul {
+            list-style: none;
+        }
+
+        .category-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .category-box li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-order {
+            background-color: var(--color-verde);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-order:hover {
+            background-color: var(--color-verde-hover);
+        }
+
+        /* --- SECCIÓN: HISTORIA --- */
+        #historia {
+            background-color: var(--color-negro);
+            color: var(--color-blanco);
+        }
+
+        #historia .section-title h2 {
+            color: var(--color-blanco);
+        }
+
+        /* Contenedor flexible de la Historia */
+        .history-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .history-content {
+            flex: 1; /* Toma el espacio disponible de la izquierda */
+            text-align: left;
+        }
+
+        .history-content p {
+            font-size: 1.1rem;
+            color: var(--color-gris-claro);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .history-highlight {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--color-rojo);
+            margin-top: 30px;
+            display: block;
+            text-align: center;
+        }
+
+        /* Espacio para la foto a la derecha */
+        .history-image {
+            flex: 0 0 350px; /* Ancho fijo para el espacio de la imagen */
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--color-rojo);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .history-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- SECCIÓN: HORARIOS Y UBICACIÓN --- */
+        #ubicacion {
+            background-color: var(--color-blanco);
+        }
+
+        .address-text {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-gris-oscuro);
+            margin-bottom: 30px;
+        }
+
+        .address-text i {
+            color: var(--color-rojo);
+            margin-right: 8px;
+        }
+
+        .map-hours-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .hours-box {
+            background-color: var(--color-gris-claro);
+            padding: 40px;
+            border-radius: 6px;
+            border-left: 5px solid var(--color-verde);
+        }
+
+        .hours-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-negro);
+        }
+
+        .hours-box h3 i {
+            color: var(--color-verde);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-gris-medio);
+            font-size: 1rem;
+        }
+
+        .hours-box .delivery-notice {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-negro);
+            background: rgba(46, 125, 50, 0.1);
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .map-box {
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            height: 380px;
+            border: 1px solid var(--color-gris-medio);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- BOTÓN FLOTANTE DE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 80px;
+            background-color: var(--color-negro);
+            color: var(--color-blanco);
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-negro);
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--color-gris-oscuro);
+            font-size: 0.9rem;
+        }
+
+        footer p span {
+            color: var(--color-rojo);
+            font-weight: bold;
+        }
+
+        /* --- RESPONSIVIDAD (MÓVILES) --- */
+        @media (max-width: 768px) {
+            .welcome-screen h1 { font-size: 2.3rem; }
+            navbar { flex-direction: column; gap: 15px; text-align: center; }
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            section { padding: 60px 5%; }
+            
+            /* En pantallas chicas, la foto se va abajo del texto de forma natural */
+            .history-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .history-image {
+                flex: none;
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-screen" id="inicio">
+        <div class="welcome-content">
+            <div class="logo-container">
+                <img src="logoc.png.png"Logo Carnicería Blanquita">
+            </div>
+            <h1>Carnicería <span>Blanquita</span></h1>
+            <p>Cortes Finos • Frescura Diaria • Servicio Gourmet</p>
+            <a href="#catalogo" class="btn-enter">Ver Nuestro Catálogo</a>
+        </div>
+    </div>
+
+    <navbar>
+        <a href="#inicio" class="nav-logo">Carnicería <span>Blanquita</span></a>
+        <ul class="nav-links">
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#historia">Nuestra Historia</a></li>
+            <li><a href="#ubicacion">Horarios y Ubicación</a></li>
+        </ul>
+    </navbar>
+
+    <section id="catalogo">
+        <div class="section-title">
+            <h2>Nuestro <span>Catálogo</span></h2>
+        </div>
+        
+        <div class="catalog-container">
+            <div class="category-box res">
+                <h3><i class="fa-solid fa-cow" style="color: var(--color-rojo);"></i> Carne de Res</h3>
+                <ul>
+                    <li>Bistec <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Bistec%20de%20Res" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Filete <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Filete%20de%20Res" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Molida <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Carne%20Molida" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Cocido <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Carne%20para%20Cocido" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Aldilla <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Aldilla" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Diezmillo <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Diezmillo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Peinecillo <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Peinecillo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="category-box cerdo">
+                <h3><i class="fa-solid fa-piggy-bank" style="color: var(--color-verde);"></i> Carne de Cerdo</h3>
+                <ul>
+                    <li>Pierna <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Pierna%20de%20Cerdo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Lomo <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Lomo%20de%20Cerdo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Costilla <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Costilla%20de%20Cerdo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Chamorro <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Chamorro" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Espinazo <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Espinazo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Chorizo <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Chorizo" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Frentes <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Frentes" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="category-box pollo">
+                <h3><i class="fa-solid fa-feather" style="color: #FFA000;"></i> Pollo Fresco</h3>
+                <ul>
+                    <li>Por pieza <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Pollo%20por%20piezas" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                    <li>Entero <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20me%20gustaría%20pedir%20Pollo%20Entero" class="btn-order" target="_blank"><i class="fa-brands fa-whatsapp"></i> <i class="fa-solid fa-cart-shopping"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="section-title">
+            <h2>Nuestra <span>Historia</span></h2>
+        </div>
+        
+        <!-- Contenedor Wrapper de dos columnas -->
+        <div class="history-wrapper">
+            <div class="history-content">
+                <p>En 1994, Don Ramón Ocampo fundó Carnicería Blanquita con una visión clara: ofrecer carne de la mejor calidad y un trato cercano para convertirse en un pilar de la comunidad. Basado en el trabajo duro, la confianza y la calidez humana, construyó un patrimonio sólido que, a más de tres décadas de su apertura, ha sabido evolucionar y adaptarse a los nuevos tiempos sin perder jamás su esencia original.</p>
+                <p>A más de tres décadas de aquella primera apertura, Carnicería Blanquita ha sabido mantenerse en el gusto de la gente. El negocio ha evolucionado, adaptándose a los nuevos tiempos, pero sin perder jamás la esencia que Don Ramón le inyectó en 1994.</p>
+                <span class="history-highlight">"Calidad que se nota en el sabor, tradición que se comparte en familia desde 1994."</span>
+            </div>
+            
+            <!-- Columna derecha reservada para la foto de la historia -->
+            <div class="history-image">
+                <img src="historia.png.jpeg" alt="Historia de Carnicería Blanquita">
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion">
+        <div class="section-title">
+            <h2>Horarios y <span>Ubicación</span></h2>
+        </div>
+        
+        <div class="address-text">
+            <i class="fa-solid fa-location-dot"></i> Calle Zaragoza #3, Colonia Centro, Talpa de Allende, Jalisco.
+        </div>
+
+        <div class="map-hours-container">
+            <div class="hours-box">
+                <h3><i class="fa-regular fa-clock"></i> Horarios de Atención</h3>
+                <ul class="hours-list">
+                    <li><span class="day">Lunes a Viernes</span> <span class="time">8:00 AM - 3:00 PM</span></li>
+                    <li><span class="day">Sábado</span> <span class="time">8:00 AM - 3:00 PM</span></li>
+                    <li><span class="day">Domingo</span> <span class="time">8:00 AM - 3:00 PM</span></li>
+                </ul>
+                <div class="delivery-notice">
+                    <i class="fa-solid fa-truck" style="color: var(--color-verde);"></i> 
+                    ¡Pedidos a domicilio al 3881030575!
+                </div>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.3532822452414!2d-104.8234394!3d20.3807218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842426dd68779b63%3A0xc47e3a24683515ff!2sZaragoza%2C%20Centro%2C%20Talpa%20de%20Allende%2C%20Jal.!5e0!3m2!1ses-419!2smx!4v1710000000000!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/523881030575?text=Hola%20Carnicería%20Blanquita,%20quiero%20hacer%20un%20pedido%20a%20domicilio." class="whatsapp-float" target="_blank" aria-label="Hacer pedido por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">¡Pide a domicilio aquí!</span>
+    </a>
+
+    <footer>
+        <p>© 2026 Carnicería Blanquita. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
